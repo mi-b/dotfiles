@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "windows" -}}
+#!/usr/bin/env bash
+# Install global mise tools; re-runs when the config changes.
+# config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+mise install --yes
+mise reshim
+{{ end -}}

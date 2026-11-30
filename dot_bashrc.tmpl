@@ -47,6 +47,8 @@ export PROMPT_COMMAND
 alias nvn='cd "{{ .chezmoi.homeDir }}/OneDrive - Helbling Holding AG/documents/Notes" && nvim'
 {{ end -}}
 
+eval "$(mise activate bash)"
+
 export EDITOR="nvim"
 export VISUAL="nvim"
 

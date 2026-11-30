@@ -68,6 +68,24 @@ git add flake.lock && git commit -m "chore: update flake.lock"
 Or simply edit the Nix files and run `chezmoi apply` — the `run_onchange`
 script detects changes and re-applies.
 
+## Windows tools (mise)
+
+On Windows, [mise](https://mise.jdx.dev/) provides the CLI tools, formatters
+and linters that Home Manager provides on Linux. The tool list lives in
+`dot_config/mise/config.toml`; all versions track `latest`.
+
+Prerequisites: Git for Windows (bash) and mise (`winget install jdx.mise`).
+Add `%LOCALAPPDATA%\mise\shims` to the user `PATH` so non-bash programs
+(Explorer, `.bat` files) find the tools as well; interactive bash uses
+`mise activate`.
+
+`chezmoi apply` runs `run_onchange_install-mise-tools.sh` through bash
+whenever the config changes. To upgrade the installed tools:
+
+```console
+mise upgrade
+```
+
 ## Per-project development environments
 
 See [`docs/NIX.md`](docs/NIX.md) for details on using Nix flakes + direnv

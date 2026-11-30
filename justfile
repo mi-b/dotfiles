@@ -6,7 +6,7 @@ fmt:
     stylua .
     shfmt -w -i 4 .
     taplo format "**/*.toml"
-    (cd dot_config/home-manager && nix fmt)
+    if command -v nix >/dev/null; then (cd dot_config/home-manager && nix fmt); fi
 
 # Check formatting without modifying files.
 fmt-check:
@@ -14,7 +14,7 @@ fmt-check:
     stylua --check .
     shfmt -d -i 4 .
     taplo format --check "**/*.toml"
-    (cd dot_config/home-manager && nix fmt -- --fail-on-change
+    if command -v nix >/dev/null; then (cd dot_config/home-manager && nix fmt -- --fail-on-change); fi
 
 # Lint Markdown files.
 lint-md:

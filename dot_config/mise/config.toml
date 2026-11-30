@@ -1,0 +1,24 @@
+# Global mise tools (Windows only; Home Manager owns these on Linux).
+
+[tools]
+bat = "latest"
+delta = "latest"
+ffmpeg = "latest"
+fzf = "latest"
+lazygit = "latest"
+neovim = "latest"
+"aqua:anomalyco/opencode" = "latest"
+ripgrep = "latest"
+starship = "latest"
+uv = "latest"
+yazi = "latest"
+zoxide = "latest"
+
+# Formatters and linters
+just = "latest"
+markdownlint-cli2 = "latest"
+node = "lts"
+prettier = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"

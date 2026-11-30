@@ -42,19 +42,25 @@ Some steps require `sudo`. That is deliberate, not a bug.
 
 ## Machine types
 
-| Machine         | Gets                                                   |
-| --------------- | ------------------------------------------------------ |
-| Linux (desktop) | Full Nix + Home Manager + Flatpak + WM                 |
-| Windows         | Neovim config, bashrc, starship only (no Home Manager) |
+| Machine         | Gets                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Linux (desktop) | Full Nix + Home Manager + Flatpak + WM                                                          |
+| Windows         | Dotfiles (bash, git, Neovim, starship, lazygit, yazi, opencode) and mise tools; no Home Manager |
 
-## Initial prompts
+## Initial prompt
 
-Chezmoi asks for:
+Chezmoi asks once for the **host** profile (`abakus`, `chuebel` or
+`HTKZNB343`, defaulting to the hostname) and derives the rest:
 
-- **workspace**: `private` or `work` (affects git identity)
-- **wm**: `hyprland`, `i3`, or `none` (affects WM packages and configs)
+| Host        | wm            | workspace |
+| ----------- | ------------- | --------- |
+| `abakus`    | `hyprland`    | `private` |
+| `chuebel`   | `i3`          | `work`    |
+| `HTKZNB343` | n/a (Windows) | `work`    |
 
-Answers are stored in `~/.config/chezmoi/chezmoi.yaml`.
+`wm` selects the WM packages and configs; `workspace` selects the git
+identity and work-only aliases. The answer is stored in
+`~/.config/chezmoi/chezmoi.yaml`.
 
 ## Updating packages
 
@@ -73,6 +79,11 @@ script detects changes and re-applies.
 On Windows, [mise](https://mise.jdx.dev/) provides the CLI tools, formatters
 and linters that Home Manager provides on Linux. The tool list lives in
 `dot_config/mise/config.toml`; all versions track `latest`.
+`chezmoi apply` only installs missing tools, so upgrade them with:
+
+```console
+just upgrade-tools
+```
 
 Prerequisites: Git for Windows (bash) and mise (`winget install jdx.mise`).
 Add `%LOCALAPPDATA%\mise\shims` to the user `PATH` so non-bash programs

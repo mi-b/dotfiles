@@ -9,7 +9,7 @@ flowchart RL
     subgraph hosts ["Hosts"]
         abakus["abakus\n[Ubuntu — Hyprland]"]
         chuebel["chuebel\n[Ubuntu — i3]"]
-        abacus["abacus\n[Windows]"]
+        HTKZNB343["HTKZNB343\n[Windows]"]
     end
 
     subgraph managers ["Package Managers"]
@@ -43,12 +43,12 @@ flowchart RL
     flatpak -- "managed by" --> chezmoi
 
     %% Chezmoi to hosts
-    chezmoi --> abakus & chuebel & abacus
+    chezmoi --> abakus & chuebel & HTKZNB343
 
     %% Host-specific desktop allocation
     hypr -. "allocate" .-> abakus
     i3 -. "allocate" .-> chuebel
-    shell -. "allocate\ndotfiles only" .-> abacus
+    shell -. "allocate\ndotfiles only" .-> HTKZNB343
 
     %% Styling
     style hosts fill:#e8e8e8,stroke:#aaa,color:#1a1a1a
@@ -57,7 +57,7 @@ flowchart RL
 
     style abakus fill:#a8d4f0,stroke:#4a90b8,color:#000
     style chuebel fill:#a8d4f0,stroke:#4a90b8,color:#000
-    style abacus fill:#a8d4f0,stroke:#4a90b8,color:#000
+    style HTKZNB343 fill:#a8d4f0,stroke:#4a90b8,color:#000
     style chezmoi fill:#a8d4f0,stroke:#4a90b8,color:#000
     style hm fill:#a8d4f0,stroke:#4a90b8,color:#000
     style apt fill:#a8d4f0,stroke:#4a90b8,color:#000

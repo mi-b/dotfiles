@@ -20,14 +20,12 @@
 - **[neogit](https://github.com/NeogitOrg/neogit)** — Magit for Neovim
 - **[diffview.nvim](https://github.com/sindrets/diffview.nvim)** — best diff UI
 - **[git-conflict.nvim](https://github.com/akinsho/git-conflict.nvim)** — merge conflict sanity
-- **[snacks.nvim](https://github.com/folke/snacks.nvim)** — huge sleeper hit; dashboard, picker, notifier, explorer
 - **[dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)** — breadcrumb navigation
-- **[noice.nvim](https://github.com/folke/noice.nvim)** — commandline/messages overhaul
 - Typst → **[typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim)**
 
 - [Kitty Scrollback](https://github.com/mikesmithgh/kitty-scrollback.nvim)
 
-- [snacks](github.com/folke/snacks.nvim)
+- [snacks](https://github.com/folke/snacks.nvim) (installed) — features not yet used:
   - picker --> would replace telescope
   - profiler --> profiling Neovim Lua?
 

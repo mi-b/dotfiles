@@ -1,4 +1,5 @@
 README.md
+justfile
 docs/
 docs/**
 scripts/
@@ -12,6 +13,8 @@ scripts/**
 .config/nvim/.git
 .config/nvim/.git/**
 .config/nvim/lazy-lock.json
+.config/home-manager/todo.md
+.config/nvim/todo.md
 
 # --- Window manager specific ---
 
@@ -42,15 +45,10 @@ install-mise-tools.sh
 # --- Windows ---
 
 {{ if eq .chezmoi.os "windows" }}
-.config/kitty/
-.config/kitty/**
 .config/home-manager/
 .config/home-manager/**
-.inputrc
-.tmux.conf
 bootstrap.sh
 apply-home-manager.sh
-bat-build-cache.sh
 install-desktop-runtime.sh
 install-hyprland.sh
 install-i3.sh

@@ -19,3 +19,8 @@ fmt-check:
 # Lint Markdown files.
 lint-md:
     markdownlint-cli2
+
+# Upgrade the global mise tools to their latest versions (Windows).
+upgrade-tools:
+    mise upgrade --yes
+    mise reshim

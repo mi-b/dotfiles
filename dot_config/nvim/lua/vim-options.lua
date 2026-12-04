@@ -8,6 +8,7 @@ vim.opt.confirm = true
 vim.opt.undofile = true
 vim.opt.signcolumn = "yes"
 vim.g.mapleader = " "
+vim.opt.backup = true
 
 vim.diagnostic.config({
     virtual_text = true,

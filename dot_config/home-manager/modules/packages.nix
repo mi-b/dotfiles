@@ -11,7 +11,6 @@
     file
     htop # programs.htop
     jq # programs.jq
-    opencode
     imagemagick
     just
     neovim # programs.neovim
@@ -30,6 +29,11 @@
     uv
     woff2
     p7zip
+
+    # --- AI coding agents ---
+    claude-code
+    codex
+    opencode
 
     # --- versioning ---
     git-filter-repo

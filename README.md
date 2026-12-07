@@ -42,10 +42,10 @@ Some steps require `sudo`. That is deliberate, not a bug.
 
 ## Machine types
 
-| Machine         | Gets                                                                                            |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| Linux (desktop) | Full Nix + Home Manager + Flatpak + WM                                                          |
-| Windows         | Dotfiles (bash, git, Neovim, starship, lazygit, yazi, opencode) and mise tools; no Home Manager |
+| Machine         | Gets                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Linux (desktop) | Full Nix + Home Manager + Flatpak + WM                                                                              |
+| Windows         | Dotfiles (bash, git, Neovim, starship, lazygit, yazi, OpenCode, Codex, Claude Code) and mise tools; no Home Manager |
 
 ## Initial prompt
 
@@ -96,6 +96,23 @@ whenever the config changes. To upgrade the installed tools:
 ```console
 mise upgrade
 ```
+
+## AI coding agents
+
+General coding preferences are kept once in `.chezmoitemplates/agent-instructions.md`
+and rendered to the global instruction paths used by Codex, Claude Code and
+OpenCode. Tool-specific settings remain in each tool's configuration directory.
+Claude Code's global instructions are installed at `~/.claude/CLAUDE.md`.
+Home Manager (Linux) and mise (Windows) install all three CLIs; sign in to each
+tool separately.
+
+General reusable skills use the Agent Skills `SKILL.md` format. Skills specific
+to Helbling are maintained in a separate GitLab repository and should not be
+copied into this public dotfiles repository. See
+[`docs/AGENT-SETUP.md`](docs/AGENT-SETUP.md) for the skill catalogue and update
+workflow.
+
+Check formatting with `just fmt-check` and lint Markdown with `just lint-md`.
 
 ## Per-project development environments
 

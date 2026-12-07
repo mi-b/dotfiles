@@ -66,8 +66,3 @@ repository conventions override them.
 
 - For new projects, prefer clear top-level `src/`, `tests/`, `docs/`, and `scripts/` directories, adding `docker/` and `.githooks/` only when used.
 - Include appropriate `.gitignore`, `.gitattributes`, `README.md`, and `LICENSE.md` files.
-
-## Project Overrides
-
-Put project-specific instructions in `.opencode/AGENTS.md` and reference them
-from the project's `.opencode/opencode.json`. Project rules take precedence.

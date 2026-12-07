@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "{{ .workspace }}" != "work" ]]; then
+    exit 0
+fi
+
+umask 077
+destination={{ .chezmoi.destDir | printf "%s" | replace "'" "'\\''" | printf "'%s'" }}
+repository="$destination/.local/share/helbling-agent-skills"
+skills=(excel-com-editing helbling-presentations office-inspection)
+targets=("$destination/.agents/skills" "$destination/.claude/skills")
+
+# Export committed resources only, not local environments or scratch files.
+stage=$(mktemp -d "$repository/../.agent-skills.XXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+git -C "$repository" archive HEAD -- "${skills[@]/#/skills/}" |
+    tar -xf - -C "$stage" --exclude='.venv' --exclude='__pycache__' \
+        --exclude='.ruff_cache' --exclude='.pytest_cache' --exclude='*.pyc'
+
+for skill in "${skills[@]}"; do
+    if [[ ! -f "$stage/skills/$skill/SKILL.md" ]]; then
+        printf 'Missing committed SKILL.md in the GitLab skills repository: %s\n' "$skill" >&2
+        exit 1
+    fi
+done
+
+backup=
+for target in "${targets[@]}"; do
+    mkdir -p "$target"
+    for skill in "${skills[@]}"; do
+        installed="$target/$skill"
+        if [[ -d "$installed" && ! -L "$installed" ]] &&
+            diff -qr "$stage/skills/$skill" "$installed" >/dev/null; then
+            continue
+        fi
+        if [[ -e "$installed" || -L "$installed" ]]; then
+            if [[ -z "$backup" ]]; then
+                backup_root="$destination/.local/state/chezmoi/agent-skill-backups"
+                mkdir -p "$backup_root"
+                backup=$(mktemp -d "$backup_root/sync.XXXXXX")
+                printf 'Preserving replaced agent skills in %s\n' "$backup"
+            fi
+            if [[ "$target" == */.agents/skills ]]; then
+                label=agents
+            else
+                label=claude
+            fi
+            mv -- "$installed" "$backup/$label-$skill"
+        fi
+        cp -R "$stage/skills/$skill" "$target/"
+    done
+done

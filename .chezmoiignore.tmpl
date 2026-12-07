@@ -4,12 +4,9 @@ docs/
 docs/**
 scripts/
 scripts/**
-.config/opencode/skills/office-inspection/.venv/
-.config/opencode/skills/office-inspection/.venv/**
-.config/opencode/skills/office-inspection/**/__pycache__/
-.config/opencode/skills/office-inspection/**/__pycache__/**
-.config/opencode/skills/office-inspection/.ruff_cache/
-.config/opencode/skills/office-inspection/.ruff_cache/**
+{{ if ne .workspace "work" }}
+run_after_sync-agent-skills.sh
+{{ end }}
 .config/nvim/.git
 .config/nvim/.git/**
 .config/nvim/lazy-lock.json

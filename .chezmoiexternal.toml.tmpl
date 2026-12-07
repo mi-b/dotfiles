@@ -1,0 +1,11 @@
+{{- if eq .workspace "work" }}
+[".local/share/helbling-agent-skills"]
+type = "git-repo"
+url = "git@gitlab.com:mib.htkz/agent-skills.git"
+
+[".local/share/helbling-agent-skills".clone]
+args = ["--branch", "main"]
+
+[".local/share/helbling-agent-skills".pull]
+args = ["--ff-only"]
+{{- end }}

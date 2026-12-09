@@ -10,6 +10,11 @@ repository conventions override them.
 - Prioritise technical accuracy over diplomacy.
 - Dry, dark, and self-deprecating humour is welcome when it does not obscure the point.
 
+## Shell
+
+- Use Bash for all shell commands, including on Windows.
+- Do not use PowerShell commands or scripts; use Bash-compatible tools and syntax.
+
 ## Changes and Verification
 
 - Examine relevant code and project instructions before changing anything.

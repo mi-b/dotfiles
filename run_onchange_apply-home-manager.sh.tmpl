@@ -2,6 +2,9 @@
 
 set -eu
 
+# Trigger rebuild when the host NVIDIA driver changes: nixGL pins the exact
+# userspace driver version, so a host driver update breaks every wrapped app.
+# nvidia driver: {{ output "sh" "-c" "grep -o 'Kernel Module  *[0-9.]*' /proc/driver/nvidia/version 2>/dev/null || true" | trim }}
 # Trigger rebuild when any Home Manager config file changes.
 # flake.nix hash: {{ include "dot_config/home-manager/flake.nix" | sha256sum }}
 {{ range glob ".config/home-manager/modules/**/*.nix" -}}

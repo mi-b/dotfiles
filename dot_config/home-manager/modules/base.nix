@@ -48,5 +48,8 @@
     # require('themes.catppuccin').  Mocha colours are applied manually
     # throughout the Hyprland, waybar, and wofi settings instead.
     hyprland.enable = false;
+    # Upstream theme still uses the deprecated gui.authorColors key, which
+    # makes lazygit try to migrate a read-only store file. Inlined in lazygit.nix.
+    lazygit.enable = false;
   };
 }

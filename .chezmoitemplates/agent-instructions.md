@@ -33,6 +33,7 @@ repository conventions override them.
 - Use `git push --force-with-lease`, never bare `--force`, and never skip hooks unless explicitly instructed.
 - Store hooks in `.githooks/`; use pre-commit for format checks and commit-msg for conventional commit validation.
 - For commands that may open an editor, set `GIT_SEQUENCE_EDITOR=true` and `GIT_EDITOR=true`.
+- Never add AI attribution: no `Co-Authored-By` trailers for Claude or other agents in commits, and no "Generated with" lines in PRs, issues or files.
 
 ## Python
 
